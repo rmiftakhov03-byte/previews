@@ -5,7 +5,7 @@
 @font-face{font-family:"Onest";font-weight:400 900;font-display:swap;src:url("fonts/onest-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD}
 
 /* Графит и холодный белый. Цвет — только синий из логотипа, и только там, где посетитель что-то выбрал. */
-:root{--bg:#0b0c0e;--bg-2:#121317;--ink:#eceae5;--mute:#8b8f97;--dim:#5a5e66;--line:#24262b;--blue:#2F4BFF;
+:root{--blue-l:#8193ff;--blue-d:#141c5c;--bg:#0b0c0e;--bg-2:#121317;--ink:#eceae5;--mute:#8b8f97;--dim:#5a5e66;--line:#24262b;--blue:#2F4BFF;
   --pad:clamp(16px,4vw,56px);--max:1360px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
@@ -24,28 +24,23 @@ a{color:inherit}
 section{padding:clamp(96px,14vw,200px) 0 0}
 
 /* ——— Первый экран: огромное имя, ноутбук поверх, свет слева сверху ——— */
-.hero{height:620vh;position:relative;padding:0}
+.hero{height:240vh;position:relative;padding:0}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
-  background:radial-gradient(70% 60% at 22% 8%,#2a2c31 0,#15161a 45%,#0b0c0e 80%)}
-.word{position:absolute;left:0;right:0;top:15vh;text-align:center;font:400 clamp(90px,24vw,430px)/.8 "Anton",sans-serif;letter-spacing:-.01em;
-  color:#e9e7e2;white-space:nowrap;
-  background:linear-gradient(170deg,#fafaf7 30%,#8b8d93 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  transform:translateY(calc(var(--p,0) * -6vh));will-change:transform}
+  background:radial-gradient(55% 40% at 50% 92%,rgba(47,75,255,.16),rgba(47,75,255,0) 70%),radial-gradient(70% 60% at 22% 8%,#2a2c31 0,#15161a 45%,#0b0c0e 80%)}
 .corner{position:absolute;font-size:13px;line-height:1.45;color:var(--mute);z-index:3}
 .corner b{color:var(--ink);font-weight:600}
 .c-tl{left:var(--pad);top:24px}.c-tr{right:var(--pad);top:18px}
-.c-bl{left:var(--pad);bottom:28px;max-width:21em}.c-br{right:var(--pad);bottom:28px;text-align:right;max-width:18em}
-.c-tl b{font:400 22px/1 "Anton",sans-serif;letter-spacing:.02em}
+.c-bl{left:var(--pad);bottom:28px;max-width:26em}.c-br{right:var(--pad);bottom:28px;text-align:right;max-width:18em}
+.navmark{display:block;width:118px;height:auto}
 .c-tr .btn{min-height:42px;padding:0 20px;font-size:14px}
 .site-name{display:block;color:var(--ink);font-weight:600;transition:opacity .3s}
 
-.scene{position:absolute;left:50%;top:56%;width:min(64vw,104vh,980px);transform:translate(-50%,-50%) translateY(var(--ty,0px)) scale(var(--sc,1));perspective:2400px;z-index:2}
+.scene{position:absolute;left:50%;top:56%;width:min(54vw,86vh,880px);transform:translate(-50%,-50%) translateY(var(--ty,0px)) scale(var(--sc,1));perspective:2400px;z-index:2}
 .mac{position:relative;width:100%;aspect-ratio:16/10.4;transform-style:preserve-3d;transform:rotateX(var(--cam,14deg))}
 .lid{position:absolute;inset:0;transform-origin:50% 100%;transform:rotateX(var(--lid,-88deg));transform-style:preserve-3d}
 .face{position:absolute;inset:0;border-radius:2.2% 2.2% .6% .6%/3.4% 3.4% 1% 1%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .screen{background:#050506;padding:2.1% 2.1% 3.4%;box-shadow:inset 0 0 0 1px #2c2e33}
-.display{position:relative;width:100%;height:100%;overflow:hidden;border-radius:.6%;background:#fff}
-.display img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(var(--sy,0px));will-change:transform;transition:opacity .45s}
+.display{position:relative;width:100%;height:100%;overflow:hidden;border-radius:.6%;background:#06081a}
 .display .glare{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.14) 0,rgba(255,255,255,0) 38%);pointer-events:none}
 .shut .screen{visibility:hidden}.scene:not(.shut) .back{visibility:hidden}
 .back{transform:rotateY(180deg);background:linear-gradient(160deg,#d9dbde 0,#a9acb2 48%,#7d8087 100%)}
@@ -60,14 +55,8 @@ section{padding:clamp(96px,14vw,200px) 0 0}
 .base{transform-style:preserve-3d}
 .edge{position:absolute;left:0;right:0;bottom:0;height:clamp(6px,1.4vw,14px);transform-origin:50% 100%;transform:rotateX(-90deg);
   background:linear-gradient(180deg,#9a9da3,#55585e);border-radius:0 0 12px 12px}
-.shadow{position:absolute;left:50%;top:100%;width:118%;height:22%;transform:translate(-50%,-10%);border-radius:50%;
-  background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));filter:blur(6px);z-index:-1}
-.switch{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;display:flex;gap:2px;opacity:0;transition:opacity .4s;pointer-events:none}
-.opened .switch{opacity:1;pointer-events:auto}
-.switch button{background:none;border:0;color:var(--mute);font:500 13px "Onest",sans-serif;padding:10px 12px;cursor:pointer;border-radius:999px;white-space:nowrap}
-.switch button:hover{color:var(--ink)}
-.switch button[aria-pressed=true]{color:#0b0c0e;background:var(--ink)}
-.opened .c-bl{opacity:0}.c-bl{transition:opacity .4s}
+.shadow{position:absolute;left:50%;top:var(--shy,100%);width:120%;height:16%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,0));filter:blur(8px);z-index:-1;opacity:var(--sho,0)}
 .hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:13px;color:var(--dim);z-index:3;transition:opacity .3s}
 
 /* ——— Дальше: без карточек и значков, только типографика, линии и воздух ——— */
@@ -156,6 +145,43 @@ footer a{color:var(--mute)}
 .dock .btn{min-height:40px;padding:0 18px;font-size:14px;color:#0b0c0e;margin-left:6px}
 .dock.off{opacity:0;transform:translate(-50%,24px);pointer-events:none}
 
+
+/* Знак: строка Anton, разрезанная живой волной — верх светлый, низ синий */
+.band{position:absolute;left:var(--pad);top:12vh;width:calc(100% - 2 * var(--pad));height:auto;overflow:visible}
+.slogan{font:600 clamp(24px,2.4vw,38px)/1.02 "Oswald",sans-serif;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.slogan span{display:block}
+.seam{display:block;width:min(300px,78%);height:20px;margin:4px 0 2px}
+.c-bl p{max-width:22em}
+.ans{color:var(--blue-l)}
+.btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:#4762ff}
+.footmark{display:block;width:calc(100% - 2 * var(--pad));max-width:var(--max);margin:0 auto 28px;height:auto;overflow:visible}
+
+/* Экран ноутбука: рабочий стол с иконками сайтов, по нажатию — сайт, который можно листать */
+.desk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5%;
+  background:radial-gradient(120% 90% at 25% 0,#2437b8 0,#121a5c 45%,#070a22 100%)}
+.desk-t{color:#c9d0ff;font-size:clamp(9px,1.05vw,15px);letter-spacing:.01em}
+.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4%;width:82%}
+.app{background:none;border:0;color:#eef0ff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.6em;font:500 clamp(8px,.95vw,14px)/1.2 "Onest",sans-serif;text-align:center}
+.app img{width:100%;height:auto;aspect-ratio:1;border-radius:22%;object-fit:cover;box-shadow:0 10px 22px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14);transition:transform .25s}
+.app:hover img,.app:focus-visible img{transform:translateY(-5%) scale(1.05)}
+.win{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.win[hidden]{display:none}
+.wbar{flex:none;height:8.5%;min-height:20px;display:flex;align-items:center;gap:.8em;padding:0 2%;background:#15161b;color:#a9adb6;font-size:clamp(8px,.9vw,13px)}
+.wback{background:#2b2e37;border:0;color:#fff;border-radius:999px;padding:.35em 1em;font:inherit;cursor:pointer}
+.wback:hover{background:var(--blue)}
+.wscroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.wscroll img{width:100%;height:auto;display:block}
+.scene,.mac,.lid,.face,.base,.shadow{pointer-events:none}
+.scene.ready .display{pointer-events:auto}
+.c-br .site-name{color:var(--ink)}
+@media (max-width:600px){
+  .band{top:13vh}
+  .apps{grid-template-columns:repeat(5,minmax(0,1fr));width:90%;gap:3%}
+  .app{font-size:7px}
+  .c-bl{bottom:24px}
+  .slogan{font-size:24px}
+}
+
 @media (max-width:900px){
   .row,.calc,.work{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
@@ -166,23 +192,12 @@ footer a{color:var(--mute)}
 }
 @media (max-width:600px){
   body{font-size:16px}
-  .hero{height:520vh}
-  .word{top:20vh}
+  .hero{height:210vh}
   .scene{width:84vw;top:50%}
-  .word{font-size:27vw}
-  .c-br{display:none}.c-bl{bottom:96px}
-  .switch{left:0;right:0;transform:none;bottom:22px;overflow-x:auto;padding:0 16px;scrollbar-width:none}.switch::-webkit-scrollbar{display:none}
-  .seg{grid-template-columns:1fr}.seg label{border-left:0;border-top:1px solid #33363c}.seg label:first-child{border-top:0}
-  .adds,.steps{grid-template-columns:1fr}
-  .switch{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;display:flex;gap:2px;opacity:0;transition:opacity .4s;pointer-events:none}
-.opened .switch{opacity:1;pointer-events:auto}
-.switch button{background:none;border:0;color:var(--mute);font:500 13px "Onest",sans-serif;padding:10px 12px;cursor:pointer;border-radius:999px;white-space:nowrap}
-.switch button:hover{color:var(--ink)}
-.switch button[aria-pressed=true]{color:#0b0c0e;background:var(--ink)}
-.opened .c-bl{opacity:0}.c-bl{transition:opacity .4s}
-.hint{display:none}
+  .c-br{display:none}
+  .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .hero{height:100vh}.stage{position:relative}
-  .display img{transition:none}.view img{animation:none}
+.view img{animation:none}
 }

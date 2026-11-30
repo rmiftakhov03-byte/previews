@@ -9,45 +9,54 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="nw.css?v=2">
+<link rel="stylesheet" href="nw.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">К основному содержанию</a>
 
 <header class="hero" aria-label="NextWave">
   <div class="stage">
-    <div class="word" aria-hidden="true">NEXTWAVE</div>
-    <div class="corner c-tl"><b>NEXTWAVE</b></div>
+    <svg class="band" id="band" role="img" aria-label="NextWave"></svg>
+    <div class="corner c-tl"><svg class="navmark" id="navmark" aria-hidden="true"></svg></div>
     <div class="corner c-tr"><a class="btn ghost" href="#контакт">Обсудить проект</a></div>
-    <div class="scene" aria-hidden="true">
+    <div class="scene">
       <div class="mac">
         <div class="lid">
           <div class="face screen"><div class="display">
-            <img class="shot" src="img/full-zvc-d.webp" alt="" width="1200" height="6125">
-            <img class="shot" src="img/full-kr-d.webp" alt="" width="1200" height="6731" loading="lazy" style="opacity:0">
-            <img class="shot" src="img/full-zebra-d.webp" alt="" width="1200" height="6116" loading="lazy" style="opacity:0">
-            <img class="shot" src="img/full-pharm-d.webp" alt="" width="1200" height="5610" loading="lazy" style="opacity:0">
-            <img class="shot" src="img/full-log-d.webp" alt="" width="1200" height="5297" loading="lazy" style="opacity:0">
+            <div class="desk" id="desk">
+              <p class="desk-t">Наши сайты — выберите любой</p>
+              <div class="apps">
+              <button type="button" class="app" data-i="0"><img src="img/ico-zvc.webp" alt="" width="240" height="240"><span>Заточка</span></button>
+              <button type="button" class="app" data-i="1"><img src="img/ico-kr.webp" alt="" width="240" height="240"><span>Красногорск</span></button>
+              <button type="button" class="app" data-i="2"><img src="img/ico-zebra.webp" alt="" width="240" height="240"><span>Zebra</span></button>
+              <button type="button" class="app" data-i="3"><img src="img/ico-pharm.webp" alt="" width="240" height="240"><span>Axivita Pharm</span></button>
+              <button type="button" class="app" data-i="4"><img src="img/ico-log.webp" alt="" width="240" height="240"><span>Axivita Logistics</span></button>
+              </div>
+            </div>
+            <div class="win" id="win" hidden>
+              <div class="wbar"><button type="button" class="wback" id="back">Все сайты</button><span class="addr" id="addr"></span></div>
+              <div class="wscroll" id="wscroll" tabindex="0" aria-label="Сайт на экране, можно листать"><img id="wimg" alt="" width="1200" height="6000"></div>
+            </div>
             <div class="glare"></div>
           </div></div>
-          <div class="face back"></div>
+          <div class="face back" aria-hidden="true"></div>
         </div>
-        <div class="base"><div class="keys"></div><div class="pad"></div><div class="edge"></div></div>
-        <div class="shadow"></div>
+        <div class="base" aria-hidden="true"><div class="keys"></div><div class="pad"></div><div class="edge"></div></div>
       </div>
+      <div class="shadow" aria-hidden="true"></div>
     </div>
-    <div class="corner c-bl">Студия дизайна. Сайты, приложения и фирменный стиль для бизнеса — от идеи до первых заявок.</div>
-    <div class="switch" role="group" aria-label="Сайты на экране">
-      <button type="button">Заточка</button><button type="button">Красногорск</button><button type="button">Zebra</button><button type="button">Axivita Pharm</button><button type="button">Axivita Logistics</button>
+    <div class="corner c-bl">
+      <h1 class="slogan"><span>Следующая волна</span><svg class="seam" viewBox="0 0 640 44" preserveAspectRatio="none" aria-hidden="true"><path id="seam" fill="none" stroke="#2F4BFF" stroke-width="3" stroke-linecap="round"/></svg><span class="ans">вашего бизнеса и бренда</span></h1>
+      <p>Сайты, приложения и фирменный стиль — от идеи до первых заявок.</p>
     </div>
-    <div class="corner c-br" aria-live="polite"><span class="site-name" id="siteName">Наши сайты</span><span id="siteNote">Листайте — ноутбук откроется</span></div>
+    <div class="corner c-br" aria-live="polite"><span class="site-name" id="siteName">Листайте</span><span id="siteNote">ноутбук откроется</span></div>
   </div>
 </header>
 
 <main id="main">
   <section id="боли">
     <div class="wrap">
-      <h2 class="h">Сайт есть,<br>а заявок нет</h2>
+      <h2 class="h">Сайт есть,<br><span class="ans">а заявок нет</span></h2>
       <div class="rows">
         <div class="row"><h3>Непонятно, что вы предлагаете</h3><p>Ставим на первый экран одно ясное предложение и короткий путь до заявки — без лишних кликов.</p></div>
         <div class="row"><h3>Стыдно отправлять ссылку клиентам</h3><p>Делаем дизайн, который выглядит так же уверенно, как вы работаете.</p></div>
@@ -59,7 +68,7 @@
 
   <section id="услуги">
     <div class="wrap">
-      <h2 class="h">Что делаем</h2>
+      <h2 class="h">Что <span class="ans">делаем</span></h2>
       <div class="rows">
         <div class="row"><h3>Сайты и магазины</h3><p>Лендинги, сайты компаний, интернет-магазины с оплатой и личным кабинетом. Заявки приходят в Телеграм.<span class="price">от 60 000 ₽</span></p></div>
         <div class="row"><h3>Приложения</h3><p>Интерфейсы мобильных и веб-приложений: экраны, сценарии и прототип, который можно потрогать до разработки.<span class="price">по смете после брифа</span></p></div>
@@ -70,7 +79,7 @@
 
   <section id="расчёт">
     <div class="wrap">
-      <h2 class="h">Сколько стоит</h2>
+      <h2 class="h">Сколько <span class="ans">стоит</span></h2>
       <p class="lead" style="margin-top:24px">Предварительная оценка. Точную цену и срок назовём после бесплатного брифа и впишем в договор.</p>
       <form class="calc" id="calc" onsubmit="return false">
         <div>
@@ -99,7 +108,7 @@
           <div class="lead" style="font-size:14px">Предварительно</div>
           <div class="sum" aria-live="polite"><small>от</small><span id="sum">60 000</span>&nbsp;₽</div>
           <p>Всегда входит: мобильная версия, заявки в Телеграм, защита форм, политика и согласие на обработку данных, отчёт о проверке.</p>
-          <a class="btn" href="#контакт">Обсудить этот расчёт</a>
+          <a class="btn blue" href="#контакт">Обсудить этот расчёт</a>
         </div>
       </form>
     </div>
@@ -107,7 +116,7 @@
 
   <section id="работы">
     <div class="wrap">
-      <h2 class="h">Живые сайты,<br>а не картинки</h2>
+      <h2 class="h">Живые сайты,<br><span class="ans">а не картинки</span></h2>
       <div class="works">
         <article class="work">
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span>z-v-c.ru</span></div><div class="view"><img src="img/full-zvc-d.webp" alt="Сайт мастерской заточки z-v-c.ru целиком" width="1200" height="6125" loading="lazy"></div></div>
@@ -136,7 +145,7 @@
 
   <section id="как">
     <div class="wrap">
-      <h2 class="h">От брифа<br>до запуска</h2>
+      <h2 class="h">От брифа<br><span class="ans">до запуска</span></h2>
       <div class="steps">
         <div class="step"><h3>Бриф — час, бесплатно</h3><p>Задаём вопросы по списку и присылаем заполненный бриф на подтверждение.</p></div>
         <div class="step"><h3>Смета и договор</h3><p>Точная цена и дата сдачи попадают в договор. Начинаем после предоплаты 50%.</p></div>
@@ -157,7 +166,7 @@
           <a class="btn ghost" href="#контакт">Обсудить лендинг</a></div>
         <div class="plan"><h3>Сайт компании</h3><div class="p">от 110 000 ₽</div><div class="t">до 12 страниц · 10–14 дней</div>
           <ul><li>Всё из лендинга</li><li>Админка для правок</li><li>Подготовка к продвижению</li><li>Резервные копии</li><li>Час обучения</li></ul>
-          <a class="btn" href="#контакт">Обсудить сайт</a><span class="often">Его берут чаще всего</span></div>
+          <a class="btn blue" href="#контакт">Обсудить сайт</a><span class="often">Его берут чаще всего</span></div>
         <div class="plan"><h3>Интернет-магазин</h3><div class="p">от 220 000 ₽</div><div class="t">25–40 дней</div>
           <ul><li>Всё из сайта компании</li><li>Каталог с фильтрами</li><li>Корзина, оплата, онлайн-касса</li><li>Личный кабинет</li><li>Загрузка товаров из таблицы</li></ul>
           <a class="btn ghost" href="#контакт">Обсудить магазин</a></div>
@@ -180,9 +189,9 @@
 
   <section id="контакт" class="contact">
     <div class="wrap">
-      <h2 class="h">Расскажите, что болит.<br><span>Предложим, как вылечить.</span></h2>
+      <h2 class="h">Расскажите, что болит.<br><span class="ans">Предложим, как вылечить.</span></h2>
       <div class="act">
-        <a class="btn" href="https://t.me/rammzzees" target="_blank" rel="noopener">Написать в Телеграм</a>
+        <a class="btn blue" href="https://t.me/rammzzees" target="_blank" rel="noopener">Написать в Телеграм</a>
         <p>Бриф занимает час и ничего не стоит. После него назовём точную цену и дату. Отвечаем в течение рабочего дня.</p>
       </div>
     </div>
@@ -190,13 +199,14 @@
 </main>
 
 <footer>
+  <svg class="footmark" id="footmark" role="img" aria-label="NextWave"></svg>
   <div class="wrap"><span>NextWave · студия дизайна</span><span>Превью редизайна, ноябрь 2026</span></div>
 </footer>
 
 <nav class="dock off" aria-label="Разделы">
   <a href="#услуги">Услуги</a><a href="#расчёт">Расчёт</a><a href="#работы">Работы</a><a href="#цены">Цены</a><a href="#вопросы">Вопросы</a>
-  <a class="btn" href="#контакт">Обсудить проект</a>
+  <a class="btn blue" href="#контакт">Обсудить проект</a>
 </nav>
-<script src="nw.js?v=2"></script>
+<script src="nw.js?v=3"></script>
 </body>
 </html>
