@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NextWave — студия дизайна</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Сайты, приложения и фирменный стиль для бизнеса — от идеи до первых заявок.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="nw.css">
+</head>
+<body>
+<a class="skip" href="#main">К основному содержанию</a>
+
+<header class="hero" aria-label="NextWave">
+  <div class="stage">
+    <div class="word" aria-hidden="true">NEXTWAVE</div>
+    <div class="corner c-tl"><b>NEXTWAVE</b></div>
+    <div class="corner c-tr"><a class="btn ghost" href="#контакт">Обсудить проект</a></div>
+    <div class="scene" aria-hidden="true">
+      <div class="mac">
+        <div class="lid">
+          <div class="face screen"><div class="display">
+            <img class="shot" data-n="0" src="img/full-zvc-d.webp" alt="" width="1200" height="6125">
+            <img class="shot" data-n="1" src="img/full-kr-d.webp" alt="" width="1200" height="6731" style="opacity:0">
+            <div class="glare"></div>
+          </div></div>
+          <div class="face back"></div>
+        </div>
+        <div class="base"><div class="keys"></div><div class="pad"></div><div class="edge"></div></div>
+        <div class="shadow"></div>
+      </div>
+    </div>
+    <div class="corner c-bl">Студия дизайна. Сайты, приложения и фирменный стиль для бизнеса — от идеи до первых заявок.</div>
+    <div class="corner c-br" aria-live="polite"><span class="site-name" id="siteName">Наши сайты</span><span id="siteNote">Листайте — ноутбук откроется</span></div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="боли">
+    <div class="wrap">
+      <h2 class="h">Сайт есть,<br>а заявок нет</h2>
+      <div class="rows">
+        <div class="row"><h3>Непонятно, что вы предлагаете</h3><p>Ставим на первый экран одно ясное предложение и короткий путь до заявки — без лишних кликов.</p></div>
+        <div class="row"><h3>Стыдно отправлять ссылку клиентам</h3><p>Делаем дизайн, который выглядит так же уверенно, как вы работаете.</p></div>
+        <div class="row"><h3>На телефоне долго грузится и разъезжается</h3><p>Собираем сначала под телефон и проверяем скорость замером, а не на глаз.</p></div>
+        <div class="row"><h3>Каждую правку ждёте у подрядчика неделю</h3><p>Тексты, цены и фото меняете сами в простой админке.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="услуги">
+    <div class="wrap">
+      <h2 class="h">Что делаем</h2>
+      <div class="rows">
+        <div class="row"><h3>Сайты и магазины</h3><p>Лендинги, сайты компаний, интернет-магазины с оплатой и личным кабинетом. Заявки приходят в Телеграм.<span class="price">от 60 000 ₽</span></p></div>
+        <div class="row"><h3>Приложения</h3><p>Интерфейсы мобильных и веб-приложений: экраны, сценарии и прототип, который можно потрогать до разработки.<span class="price">по смете после брифа</span></p></div>
+        <div class="row"><h3>Логотип и фирменный стиль</h3><p>Знак, шрифты, цвета и правила, как всем этим пользоваться: на сайте, в соцсетях, на визитке и вывеске.<span class="price">по смете после брифа</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="расчёт">
+    <div class="wrap">
+      <h2 class="h">Сколько стоит</h2>
+      <p class="lead" style="margin-top:24px">Предварительная оценка. Точную цену и срок назовём после бесплатного брифа и впишем в договор.</p>
+      <form class="calc" id="calc" onsubmit="return false">
+        <div>
+          <fieldset><legend>Что делаем</legend>
+            <div class="seg">
+              <label><input type="radio" name="type" value="60000" data-pages="5" checked><b>Лендинг</b><span>от 60 000 ₽ · до 5 экранов</span></label>
+              <label><input type="radio" name="type" value="110000" data-pages="12"><b>Сайт компании</b><span>от 110 000 ₽ · до 12 страниц</span></label>
+              <label><input type="radio" name="type" value="220000" data-pages="20"><b>Интернет-магазин</b><span>от 220 000 ₽ · каталог, корзина</span></label>
+            </div>
+          </fieldset>
+          <fieldset><legend id="pagesLabel">Страниц: 5 входят в цену</legend>
+            <div class="range"><input type="range" id="pages" min="1" max="40" value="5" aria-labelledby="pagesLabel"><output id="pagesOut" for="pages">5</output></div>
+          </fieldset>
+          <fieldset><legend>Добавить</legend>
+            <div class="adds">
+              <label><input type="checkbox" data-per-page="2000"><span>Тексты под ключ<small>2 000 ₽ за страницу</small></span></label>
+              <label><input type="checkbox" data-add="40000"><span>Логотип и фирменный стиль<small>+ 40 000 ₽</small></span></label>
+              <label><input type="checkbox" data-add="25000"><span>Онлайн-оплата<small>+ 25 000 ₽</small></span></label>
+              <label><input type="checkbox" data-add="45000"><span>Личный кабинет<small>+ 45 000 ₽</small></span></label>
+              <label><input type="checkbox" data-pct="30"><span>Английская версия<small>+ 30 %</small></span></label>
+              <label><input type="checkbox" data-pct="20"><span>Срочно, в два раза быстрее<small>+ 20 %</small></span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="total">
+          <div class="lead" style="font-size:14px">Предварительно</div>
+          <div class="sum" aria-live="polite"><small>от</small><span id="sum">60 000</span>&nbsp;₽</div>
+          <p>Всегда входит: мобильная версия, заявки в Телеграм, защита форм, политика и согласие на обработку данных, отчёт о проверке.</p>
+          <a class="btn" href="#контакт">Обсудить этот расчёт</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="работы">
+    <div class="wrap">
+      <h2 class="h">Живые сайты,<br>а не картинки</h2>
+      <div class="works">
+        <article class="work">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>z-v-c.ru</span></div><div class="view"><img src="img/full-zvc-d.webp" alt="Сайт мастерской заточки z-v-c.ru целиком" width="1200" height="6125" loading="lazy"></div></div>
+          <div><h3>Мастерская заточки, Москва</h3><p>Редизайн сайта с записью, ценами и магазином. Наведите на снимок — сайт пролистается целиком.</p><a class="btn ghost" href="https://z-v-c.ru" target="_blank" rel="noopener">Открыть z-v-c.ru</a></div>
+        </article>
+        <article class="work">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>zatochka-krasnogorsk.ru</span></div><div class="view"><img src="img/full-kr-d.webp" alt="Сайт мастерской в Красногорске целиком" width="1200" height="6731" loading="lazy"></div></div>
+          <div><h3>Вторая точка, Красногорск</h3><p>Отдельный сайт под новый город: свой адрес, свои цены, тот же уровень.</p><a class="btn ghost" href="https://zatochka-krasnogorsk.ru" target="_blank" rel="noopener">Открыть сайт</a></div>
+        </article>
+      </div>
+      <p class="next">Третьим здесь будет ваш сайт. <a href="#контакт">Обсудить</a></p>
+    </div>
+  </section>
+
+  <section id="как">
+    <div class="wrap">
+      <h2 class="h">От брифа<br>до запуска</h2>
+      <div class="steps">
+        <div class="step"><h3>Бриф — час, бесплатно</h3><p>Задаём вопросы по списку и присылаем заполненный бриф на подтверждение.</p></div>
+        <div class="step"><h3>Смета и договор</h3><p>Точная цена и дата сдачи попадают в договор. Начинаем после предоплаты 50%.</p></div>
+        <div class="step"><h3>Дизайн и вёрстка</h3><p>Сначала под телефон, потом под компьютер. Без промежуточных согласований — они съедают срок.</p></div>
+        <div class="step"><h3>Показ первой версии</h3><p>Работающий сайт, а не картинка: кликаете, листаете, открываете с телефона.</p></div>
+        <div class="step"><h3>Два круга правок</h3><p>Замечания присылаете списком, разом. Этого хватает почти всегда.</p></div>
+        <div class="step"><h3>Запуск</h3><p>Сайт опубликован, доступы ваши, инструкция написана, час обучения проведён.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="цены">
+    <div class="wrap">
+      <h2 class="h">Цены</h2>
+      <div class="plans">
+        <div class="plan"><h3>Лендинг</h3><div class="p">от 60 000 ₽</div><div class="t">до 5 экранов · 5–7 дней</div>
+          <ul><li>Дизайн под задачу, не шаблон</li><li>Мобильная версия с замером скорости</li><li>Заявки в Телеграм</li><li>Формы с защитой от спама</li><li>Отчёт о проверке</li></ul>
+          <a class="btn ghost" href="#контакт">Обсудить лендинг</a></div>
+        <div class="plan"><h3>Сайт компании</h3><div class="p">от 110 000 ₽</div><div class="t">до 12 страниц · 10–14 дней</div>
+          <ul><li>Всё из лендинга</li><li>Админка для правок</li><li>Подготовка к продвижению</li><li>Резервные копии</li><li>Час обучения</li></ul>
+          <a class="btn" href="#контакт">Обсудить сайт</a><span class="often">Его берут чаще всего</span></div>
+        <div class="plan"><h3>Интернет-магазин</h3><div class="p">от 220 000 ₽</div><div class="t">25–40 дней</div>
+          <ul><li>Всё из сайта компании</li><li>Каталог с фильтрами</li><li>Корзина, оплата, онлайн-касса</li><li>Личный кабинет</li><li>Загрузка товаров из таблицы</li></ul>
+          <a class="btn ghost" href="#контакт">Обсудить магазин</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="вопросы">
+    <div class="wrap">
+      <h2 class="h">Вопросы</h2>
+      <div class="faq">
+        <details><summary>Почему от 110 тысяч, если на конструкторе сделают за 40?</summary><p>Сделают. Разница в трёх вещах: вы правите тексты сами, сайт не придётся переделывать под продвижение, и мы отдаём отчёт, чем проверяли.</p></details>
+        <details><summary>Выведете сайт в топ поиска?</summary><p>Нет, и никто честно не может это обещать. Мы делаем сайт, который можно продвигать: тексты правятся, адреса настроены, структура правильная. Продвижением занимается отдельный подрядчик — порекомендуем.</p></details>
+        <details><summary>Что если захочу много правок?</summary><p>Два круга включены в цену. Третий и дальше — 3 000 ₽ в час. Если замечание вышло из-за того, что мы неверно поняли бриф, правим бесплатно.</p></details>
+        <details><summary>Кому принадлежит сайт после сдачи?</summary><p>Вам полностью: домен, хостинг, исходники, доступы ко всему. Ежемесячных платежей за то, чтобы он работал, нет.</p></details>
+        <details><summary>Делаете тексты и фотографии?</summary><p>Тексты — 2 000 ₽ за страницу, съёмка — по смете. Если делаете сами, назовите дату: это самая частая причина сдвига срока.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="контакт" class="contact">
+    <div class="wrap">
+      <h2 class="h">Расскажите, что болит.<br><span>Предложим, как вылечить.</span></h2>
+      <div class="act">
+        <a class="btn" href="https://t.me/rammzzees" target="_blank" rel="noopener">Написать в Телеграм</a>
+        <p>Бриф занимает час и ничего не стоит. После него назовём точную цену и дату. Отвечаем в течение рабочего дня.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>NextWave · студия дизайна</span><span>Превью редизайна, ноябрь 2026</span></div>
+</footer>
+
+<nav class="dock off" aria-label="Разделы">
+  <a href="#услуги">Услуги</a><a href="#расчёт">Расчёт</a><a href="#работы">Работы</a><a href="#цены">Цены</a><a href="#вопросы">Вопросы</a>
+  <a class="btn" href="#контакт">Обсудить проект</a>
+</nav>
+<script src="nw.js"></script>
+</body>
+</html>
