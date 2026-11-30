@@ -13,12 +13,12 @@ stage.insertBefore(canvas, stage.querySelector('.corner'));
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
 catch { stage.classList.add('nogl'); throw new Error('WebGL недоступен'); }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// На телефоне облегчённый режим: меньше пикселей, без лака на металле
+const LITE = matchMedia('(pointer: coarse)').matches || innerWidth < 800;
+renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = .95;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.VSMShadowMap;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -48,17 +48,19 @@ const camera = new THREE.PerspectiveCamera(26, 1, .1, 400);
 
 // Размеры в сантиметрах, как у 14-дюймового ноутбука
 const W = 31.3, D = 22.1, BH = 1.05, LT = .55, R = .55;
-const alu = new THREE.MeshPhysicalMaterial({ color: 0xcfd2d7, metalness: 1, roughness: .27, clearcoat: .3, clearcoatRoughness: .3 });
+const alu = LITE ? new THREE.MeshStandardMaterial({ color: 0xcfd2d7, metalness: 1, roughness: .27 })
+  : new THREE.MeshPhysicalMaterial({ color: 0xcfd2d7, metalness: 1, roughness: .27, clearcoat: .3, clearcoatRoughness: .3 });
 const aluDark = new THREE.MeshPhysicalMaterial({ color: 0x9a9da3, metalness: 1, roughness: .45 });
 const keyMat = new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: .55, metalness: 0, envMapIntensity: .35 });
-const glass = new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: .1, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: .25 });
+const glass = LITE ? new THREE.MeshStandardMaterial({ color: 0x020203, roughness: .08, metalness: 0, envMapIntensity: .3 })
+  : new THREE.MeshPhysicalMaterial({ color: 0x020203, roughness: .1, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: .25 });
 
 const laptop = new THREE.Group();
 scene.add(laptop);
 
 // Корпус
 const base = new THREE.Mesh(new RoundedBoxGeometry(W, BH, D, 6, R), alu);
-base.position.y = BH / 2; base.castShadow = true;
+base.position.y = BH / 2;
 laptop.add(base);
 
 // Вырез под клавиатуру — тёмная подложка, клавиши поверх
@@ -83,7 +85,7 @@ rows.forEach(([n], r) => {
     keys.setMatrixAt(ki++, m4);
   }
 });
-keys.count = ki; keys.castShadow = true;
+keys.count = ki;
 laptop.add(keys);
 
 // Тачпад
@@ -96,7 +98,7 @@ hinge.position.set(0, BH + .06, -D / 2 + .25);
 laptop.add(hinge);
 const lid = new THREE.Mesh(new RoundedBoxGeometry(W, LT, D - .2, 6, .27), alu);
 lid.position.set(0, LT / 2 + .02, (D - .2) / 2 - .25);
-lid.castShadow = true;
+
 hinge.add(lid);
 const hingeBar = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 24, 24), aluDark);
 hingeBar.rotation.z = Math.PI / 2; hingeBar.position.set(0, .1, -.1);
@@ -118,19 +120,13 @@ const notch = new THREE.Mesh(new RoundedBoxGeometry(3.2, .02, .62, 2, .2), glass
 notch.position.set(0, .0, dispZ + SH / 2 - .2);
 hinge.add(notch);
 
-// Пол, который ловит тень
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: .42 }));
-floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
-scene.add(floor);
-
-// Ключевой свет слева сверху, мягкий заполняющий справа
-const key = new THREE.DirectionalLight(0xffffff, .9);
-key.position.set(-30, 55, 25); key.castShadow = true;
-key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 14; key.shadow.blurSamples = 20; key.shadow.bias = -.0006;
-Object.assign(key.shadow.camera, { left: -46, right: 46, top: 46, bottom: -46, near: 1, far: 160 });
-scene.add(key);
-const fill = new THREE.DirectionalLight(0xb9c4ff, .25); fill.position.set(35, 20, 30); scene.add(fill);
-
+// Тень — заранее нарисованное мягкое пятно (тени в реальном времени на телефоне тормозят)
+const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(0,0,0,.85)'); r.addColorStop(.55, 'rgba(0,0,0,.45)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.45, D * 1.6), new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.set(1.5, .01, .4);
+scene.add(shadow);
 // Текстура рабочего стола: тот же вид, что у живого HTML-экрана, чтобы подмена не была заметна
 function paintDesk() {
   const c = deskTex.image, w = 1600, h = 1000; c.width = w; c.height = h; const g = c.getContext('2d');

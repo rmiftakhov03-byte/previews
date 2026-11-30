@@ -32,6 +32,7 @@ const Mark = (() => {
   const SITES = [['zvc', 'z-v-c.ru', 'Мастерская заточки, Москва', 6125], ['kr', 'zatochka-krasnogorsk.ru', 'Вторая точка, Красногорск', 6731],
     ['zebra', 'Шале Zebra', 'Аренда шале, Мерибель', 6116], ['pharm', 'Axivita Pharm', 'Фармкомпания, Вена', 5610], ['log', 'Axivita Logistics', 'Фармлогистика', 5297]];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LITE = matchMedia('(pointer: coarse)').matches || innerWidth < 800;
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   const eo = (k) => 1 - Math.pow(1 - k, 4);
@@ -87,12 +88,16 @@ const Mark = (() => {
         Mark.set(m.svg, gap, amp, calm ? 0 : now / 1000 * .9 * k, tx, bx);
       }
       Mark.seam(seamPath, calm ? 0 : now / 1000, calm ? 1 : eo(clamp((t - .9) / .9)), ph);
-      if (!calm) requestAnimationFrame(loop);
+      // на телефоне после въезда знак и шов застывают — постоянная перерисовка SVG тормозит прокрутку
+      if (!calm && !(LITE && t > 2.6)) requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
   };
   (document.fonts?.load ? document.fonts.load('230px Anton') : Promise.resolve()).then(start, start);
   frame();
+  // снимки в «Работах» листаются, только пока видны
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.work').forEach((w) => io.observe(w));
 })();
 
 // Расчёт: база пакета, страницы сверх пакета по 6 000 ₽, затем надбавки в процентах.
