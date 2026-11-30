@@ -201,3 +201,16 @@ footer a{color:var(--mute)}
   .hero{height:100vh}.stage{position:relative}
 .view img{animation:none}
 }
+
+/* Три-де ноутбук: холст на весь первый экран; живой экран кладётся поверх по углам стекла */
+.gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block}
+.screen-live{position:absolute;left:0;top:0;width:1000px;height:625px;transform-origin:0 0;z-index:3;overflow:hidden;background:#06081a;
+  visibility:hidden;pointer-events:none}
+.screen-live.on{visibility:visible}
+.screen-live.on.ready{pointer-events:auto}
+.screen-live .desk-t{font-size:17px}
+.screen-live .apps{width:82%}
+.screen-live .app{font-size:15px}
+.screen-live .wbar{height:46px;font-size:14px}
+.screen-live .glare{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.07) 0,rgba(255,255,255,0) 40%);pointer-events:none}
+.stage.nogl .screen-live{visibility:visible;pointer-events:auto;left:50%;top:58%;transform:translate(-50%,-50%) scale(.6);border-radius:12px}

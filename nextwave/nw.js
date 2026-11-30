@@ -26,7 +26,7 @@ const Mark = (() => {
 // Первый экран: знак, прокрутка открывает ноутбук, на экране — иконки наших сайтов.
 (() => {
   const $ = (s) => document.querySelector(s);
-  const hero = $('.hero'), scene = $('.scene'), band = $('#band'), seamPath = $('#seam');
+  const hero = $('.hero'), scr = $('#screen'), band = $('#band'), seamPath = $('#seam');
   const name = $('#siteName'), note = $('#siteNote'), dock = $('.dock');
   const desk = $('#desk'), win = $('#win'), wimg = $('#wimg'), wscroll = $('#wscroll'), addr = $('#addr');
   const SITES = [['zvc', 'z-v-c.ru', 'Мастерская заточки, Москва', 6125], ['kr', 'zatochka-krasnogorsk.ru', 'Вторая точка, Красногорск', 6731],
@@ -43,17 +43,9 @@ const Mark = (() => {
     const run = hero.offsetHeight - innerHeight;
     const p = calm ? 1 : clamp(-hero.getBoundingClientRect().top / run);
     const open = calm ? 1 : ease(clamp(p / .62));
-    const lid = lerp(-89, 6, open), cam = lerp(-38, -6, open);
-    scene.style.setProperty('--lid', lid + 'deg');
-    scene.style.setProperty('--cam', cam + 'deg');
-    scene.style.setProperty('--sc', lerp(.74, 1, open));
-    scene.style.setProperty('--sho', clamp((open - .4) / .6));
-    scene.style.setProperty('--shy', lerp(100, 112, open) + '%');
-    scene.style.setProperty('--ty', (innerWidth < 600 ? lerp(-6, 2, open) : lerp(-26, -14, open)) + 'vh');
-    // Safari не всегда прячет обратную сторону в 3D — показываем нужную грань сами.
-    scene.classList.toggle('shut', lid + cam < -90);
-    const r = open > .97;
-    if (r !== ready) { ready = r; scene.classList.toggle('ready', r); label(); }
+    window.__open = open; window.Laptop?.set(open);
+    const r = open > .985;
+    if (r !== ready) { ready = r; scr.classList.toggle('ready', r); label(); }
     dock.classList.toggle('off', hero.getBoundingClientRect().bottom > innerHeight * .6);
   }
   function label() {

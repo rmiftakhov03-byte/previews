@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="nw.css?v=3">
+<link rel="stylesheet" href="nw.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">К основному содержанию</a>
@@ -19,31 +19,21 @@
     <svg class="band" id="band" role="img" aria-label="NextWave"></svg>
     <div class="corner c-tl"><svg class="navmark" id="navmark" aria-hidden="true"></svg></div>
     <div class="corner c-tr"><a class="btn ghost" href="#контакт">Обсудить проект</a></div>
-    <div class="scene">
-      <div class="mac">
-        <div class="lid">
-          <div class="face screen"><div class="display">
-            <div class="desk" id="desk">
-              <p class="desk-t">Наши сайты — выберите любой</p>
-              <div class="apps">
-              <button type="button" class="app" data-i="0"><img src="img/ico-zvc.webp" alt="" width="240" height="240"><span>Заточка</span></button>
-              <button type="button" class="app" data-i="1"><img src="img/ico-kr.webp" alt="" width="240" height="240"><span>Красногорск</span></button>
-              <button type="button" class="app" data-i="2"><img src="img/ico-zebra.webp" alt="" width="240" height="240"><span>Zebra</span></button>
-              <button type="button" class="app" data-i="3"><img src="img/ico-pharm.webp" alt="" width="240" height="240"><span>Axivita Pharm</span></button>
-              <button type="button" class="app" data-i="4"><img src="img/ico-log.webp" alt="" width="240" height="240"><span>Axivita Logistics</span></button>
-              </div>
-            </div>
-            <div class="win" id="win" hidden>
-              <div class="wbar"><button type="button" class="wback" id="back">Все сайты</button><span class="addr" id="addr"></span></div>
-              <div class="wscroll" id="wscroll" tabindex="0" aria-label="Сайт на экране, можно листать"><img id="wimg" alt="" width="1200" height="6000"></div>
-            </div>
-            <div class="glare"></div>
-          </div></div>
-          <div class="face back" aria-hidden="true"></div>
+    <div class="screen-live" id="screen">
+      <div class="desk" id="desk">
+        <p class="desk-t">Наши сайты — выберите любой</p>
+        <div class="apps">
+        <button type="button" class="app" data-i="0"><img src="img/ico-zvc.webp" alt="" width="240" height="240"><span>Заточка</span></button>
+        <button type="button" class="app" data-i="1"><img src="img/ico-kr.webp" alt="" width="240" height="240"><span>Красногорск</span></button>
+        <button type="button" class="app" data-i="2"><img src="img/ico-zebra.webp" alt="" width="240" height="240"><span>Zebra</span></button>
+        <button type="button" class="app" data-i="3"><img src="img/ico-pharm.webp" alt="" width="240" height="240"><span>Axivita Pharm</span></button>
+        <button type="button" class="app" data-i="4"><img src="img/ico-log.webp" alt="" width="240" height="240"><span>Axivita Logistics</span></button>
         </div>
-        <div class="base" aria-hidden="true"><div class="keys"></div><div class="pad"></div><div class="edge"></div></div>
       </div>
-      <div class="shadow" aria-hidden="true"></div>
+      <div class="win" id="win" hidden>
+        <div class="wbar"><button type="button" class="wback" id="back">Все сайты</button><span class="addr" id="addr"></span></div>
+        <div class="wscroll" id="wscroll" tabindex="0" aria-label="Сайт на экране, можно листать"><img id="wimg" alt="" width="1200" height="6000"></div>
+      </div>
     </div>
     <div class="corner c-bl">
       <h1 class="slogan"><span>Следующая волна</span><svg class="seam" viewBox="0 0 640 44" preserveAspectRatio="none" aria-hidden="true"><path id="seam" fill="none" stroke="#2F4BFF" stroke-width="3" stroke-linecap="round"/></svg><span class="ans">вашего бизнеса и бренда</span></h1>
@@ -207,6 +197,8 @@
   <a href="#услуги">Услуги</a><a href="#расчёт">Расчёт</a><a href="#работы">Работы</a><a href="#цены">Цены</a><a href="#вопросы">Вопросы</a>
   <a class="btn blue" href="#контакт">Обсудить проект</a>
 </nav>
-<script src="nw.js?v=3"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script src="nw.js?v=4"></script>
+<script type="module" src="laptop3d.js?v=4"></script>
 </body>
 </html>
