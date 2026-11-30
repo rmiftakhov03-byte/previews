@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="nw.css">
+<link rel="stylesheet" href="nw.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">К основному содержанию</a>
@@ -23,8 +23,11 @@
       <div class="mac">
         <div class="lid">
           <div class="face screen"><div class="display">
-            <img class="shot" data-n="0" src="img/full-zvc-d.webp" alt="" width="1200" height="6125">
-            <img class="shot" data-n="1" src="img/full-kr-d.webp" alt="" width="1200" height="6731" style="opacity:0">
+            <img class="shot" src="img/full-zvc-d.webp" alt="" width="1200" height="6125">
+            <img class="shot" src="img/full-kr-d.webp" alt="" width="1200" height="6731" loading="lazy" style="opacity:0">
+            <img class="shot" src="img/full-zebra-d.webp" alt="" width="1200" height="6116" loading="lazy" style="opacity:0">
+            <img class="shot" src="img/full-pharm-d.webp" alt="" width="1200" height="5610" loading="lazy" style="opacity:0">
+            <img class="shot" src="img/full-log-d.webp" alt="" width="1200" height="5297" loading="lazy" style="opacity:0">
             <div class="glare"></div>
           </div></div>
           <div class="face back"></div>
@@ -34,6 +37,9 @@
       </div>
     </div>
     <div class="corner c-bl">Студия дизайна. Сайты, приложения и фирменный стиль для бизнеса — от идеи до первых заявок.</div>
+    <div class="switch" role="group" aria-label="Сайты на экране">
+      <button type="button">Заточка</button><button type="button">Красногорск</button><button type="button">Zebra</button><button type="button">Axivita Pharm</button><button type="button">Axivita Logistics</button>
+    </div>
     <div class="corner c-br" aria-live="polite"><span class="site-name" id="siteName">Наши сайты</span><span id="siteNote">Листайте — ноутбук откроется</span></div>
   </div>
 </header>
@@ -105,14 +111,26 @@
       <div class="works">
         <article class="work">
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span>z-v-c.ru</span></div><div class="view"><img src="img/full-zvc-d.webp" alt="Сайт мастерской заточки z-v-c.ru целиком" width="1200" height="6125" loading="lazy"></div></div>
-          <div><h3>Мастерская заточки, Москва</h3><p>Редизайн сайта с записью, ценами и магазином. Наведите на снимок — сайт пролистается целиком.</p><a class="btn ghost" href="https://z-v-c.ru" target="_blank" rel="noopener">Открыть z-v-c.ru</a></div>
+          <div><h3>Мастерская заточки, Москва</h3><p>Редизайн сайта с записью, ценами и магазином. Снимок сам пролистывает сайт целиком.</p><a class="btn ghost" href="https://z-v-c.ru" target="_blank" rel="noopener">Открыть z-v-c.ru</a></div>
         </article>
         <article class="work">
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span>zatochka-krasnogorsk.ru</span></div><div class="view"><img src="img/full-kr-d.webp" alt="Сайт мастерской в Красногорске целиком" width="1200" height="6731" loading="lazy"></div></div>
           <div><h3>Вторая точка, Красногорск</h3><p>Отдельный сайт под новый город: свой адрес, свои цены, тот же уровень.</p><a class="btn ghost" href="https://zatochka-krasnogorsk.ru" target="_blank" rel="noopener">Открыть сайт</a></div>
         </article>
+        <article class="work">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Zebra · Мерибель</span></div><div class="view"><img src="img/full-zebra-d.webp" alt="Сайт аренды шале Zebra целиком" width="1200" height="6116" loading="lazy"></div></div>
+          <div><h3>Шале Zebra, Французские Альпы</h3><p>Редизайн сайта аренды двух шале в Мерибеле: фото пространств крупно, цены сезона, бронирование.</p></div>
+        </article>
+        <article class="work">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Axivita Pharm</span></div><div class="view"><img src="img/full-pharm-d.webp" alt="Сайт Axivita Pharm целиком" width="1200" height="5610" loading="lazy"></div></div>
+          <div><h3>Axivita Pharm, Вена</h3><p>Сайт фармацевтической компании: подразделения, карта поставок, услуги.</p></div>
+        </article>
+        <article class="work">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Axivita Logistics</span></div><div class="view"><img src="img/full-log-d.webp" alt="Сайт Axivita Logistics целиком" width="1200" height="5297" loading="lazy"></div></div>
+          <div><h3>Axivita Logistics</h3><p>Фармлогистика с холодовой цепью: дорога, воздух, море и склад — с нуля.</p></div>
+        </article>
       </div>
-      <p class="next">Третьим здесь будет ваш сайт. <a href="#контакт">Обсудить</a></p>
+      <p class="next">Следующим здесь будет ваш сайт. <a href="#контакт">Обсудить</a></p>
     </div>
   </section>
 
@@ -179,6 +197,6 @@
   <a href="#услуги">Услуги</a><a href="#расчёт">Расчёт</a><a href="#работы">Работы</a><a href="#цены">Цены</a><a href="#вопросы">Вопросы</a>
   <a class="btn" href="#контакт">Обсудить проект</a>
 </nav>
-<script src="nw.js"></script>
+<script src="nw.js?v=2"></script>
 </body>
 </html>
